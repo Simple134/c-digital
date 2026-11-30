@@ -10,6 +10,7 @@ import Proyectos from "./Proyectos";
 import KanbanBoard from "./KanbanBoard";
 import Solicitudes from "./Solicitudes";
 import Facturacion from "./Facturacion";
+import Tutoriales from "./Tutoriales";
 import { RESOURCES, emptyRecord, type Field, type Resource } from "./resources";
 
 type View =
@@ -18,7 +19,8 @@ type View =
   | "proyectos"
   | "kanban"
   | "solicitudes"
-  | "facturacion";
+  | "facturacion"
+  | "tutoriales";
 
 type Row = Record<string, unknown> & { id?: string };
 
@@ -47,6 +49,7 @@ const NAV_GROUPS: { id: string; label: string; items: NavItem[] }[] = [
       { key: "kanban", label: "Tareas", view: "kanban" },
       { key: "solicitudes", label: "Solicitudes", view: "solicitudes" },
       { key: "facturacion", label: "Facturación", view: "facturacion" },
+      { key: "tutoriales", label: "Tutoriales", view: "tutoriales" },
     ],
   },
 ];
@@ -56,7 +59,8 @@ function parseView(value: string | null): View {
     value === "proyectos" ||
     value === "kanban" ||
     value === "solicitudes" ||
-    value === "facturacion"
+    value === "facturacion" ||
+    value === "tutoriales"
     ? value
     : "resource";
 }
@@ -441,6 +445,18 @@ export default function Dashboard({ userEmail }: { userEmail: string }) {
               prefillId={handoffItemId}
               onPrefillUsed={clearHandoff}
             />
+          </>
+        ) : view === "tutoriales" ? (
+          <>
+            <div style={styles.header}>
+              <div>
+                <h1 style={{ fontSize: 28, margin: 0 }}>Tutoriales</h1>
+                <p style={{ color: "#888", fontSize: 13, marginTop: 6 }}>
+                  Videos para clientes y video de bienvenida del primer acceso
+                </p>
+              </div>
+            </div>
+            <Tutoriales supabase={supabase} />
           </>
         ) : view === "facturacion" ? (
           <>

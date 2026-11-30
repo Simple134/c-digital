@@ -6,6 +6,7 @@ import type {
   Client,
   ClientContact,
   ClientFile,
+  ClientVideo,
   Invoice,
   InvoiceItem,
   InvoicePayment,
@@ -24,6 +25,8 @@ export const dynamic = "force-dynamic";
 
 /** Vigencia de las URLs firmadas de archivos y comprobantes. */
 const SIGNED_URL_TTL = 60 * 60;
+/** Los videos se ven con calma: vigencia más larga. */
+const VIDEO_URL_TTL = 4 * 60 * 60;
 
 /**
  * Panel del cliente: /panel
@@ -184,8 +187,26 @@ export default async function ClientPanelPage() {
     signedUrl: signedByPath.get(r.file_path) ?? null,
   }));
 
+  // Video de bienvenida: solo en el primer acceso del contacto, y si existe.
+  let welcomeVideo: { title: string; url: string } | null = null;
+  if (!contact.welcome_video_seen_at) {
+    const { data: video } = await admin
+      .from("client_videos")
+      .select("*")
+      .eq("is_welcome", true)
+      .maybeSingle();
+    const row = video as ClientVideo | null;
+    if (row) {
+      const { data: signed } = await admin.storage
+        .from("client-videos")
+        .createSignedUrl(row.storage_path, VIDEO_URL_TTL);
+      if (signed) welcomeVideo = { title: row.title, url: signed.signedUrl };
+    }
+  }
+
   return (
     <Panel
+      welcomeVideo={welcomeVideo}
       client={client}
       contact={contact}
       contacts={(contacts as ClientContact[]) ?? []}

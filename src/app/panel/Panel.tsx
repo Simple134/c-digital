@@ -30,6 +30,8 @@ import type {
   Project,
 } from "@/lib/supabase/types";
 import useIsMobile from "../(auth)/dashboard/useIsMobile";
+import TutorialesSection from "./TutorialesSection";
+import WelcomeVideoModal from "./WelcomeVideoModal";
 
 export type PanelFile = ClientFile & { signedUrl: string | null };
 export type PanelReceipt = InvoiceReceipt & { signedUrl: string | null };
@@ -41,6 +43,7 @@ type SectionId =
   | "archivos"
   | "facturacion"
   | "reuniones"
+  | "tutoriales"
   | "cuenta";
 
 const SECTIONS: { id: SectionId; label: string; icon: string }[] = [
@@ -50,6 +53,7 @@ const SECTIONS: { id: SectionId; label: string; icon: string }[] = [
   { id: "archivos", label: "Archivos", icon: "▤" },
   { id: "facturacion", label: "Facturación", icon: "$" },
   { id: "reuniones", label: "Reuniones", icon: "◷" },
+  { id: "tutoriales", label: "Tutoriales", icon: "▶" },
   { id: "cuenta", label: "Cuenta", icon: "◉" },
 ];
 
@@ -88,6 +92,7 @@ interface Props {
   receipts: PanelReceipt[];
   meetings: MeetingRequest[];
   selectedProjectId?: string;
+  welcomeVideo?: { title: string; url: string } | null;
 }
 
 /**
@@ -239,6 +244,7 @@ export default function Panel(props: Props) {
         {section === "archivos" && <ArchivosSection {...scopedProps} />}
         {section === "facturacion" && <FacturacionSection {...scopedProps} />}
         {section === "reuniones" && <ReunionesSection {...scopedProps} />}
+        {section === "tutoriales" && <TutorialesSection />}
         {section === "cuenta" && (
           <CuentaSection
             client={client}
@@ -247,6 +253,7 @@ export default function Panel(props: Props) {
           />
         )}
       </main>
+      {props.welcomeVideo && <WelcomeVideoModal video={props.welcomeVideo} />}
     </div>
   );
 }

@@ -153,6 +153,19 @@ export interface ClientContact {
   invited_by: string | null;
   // Null = invitación pendiente.
   accepted_at: string | null;
+  // Null = aún no ve (ni cierra) el video de bienvenida.
+  welcome_video_seen_at: string | null;
+  created_at: string;
+}
+
+// Video tutorial para clientes; `storage_path` vive en el bucket `client-videos`.
+export interface ClientVideo {
+  id: string;
+  title: string;
+  description: string | null;
+  storage_path: string;
+  is_welcome: boolean;
+  sort_order: number;
   created_at: string;
 }
 
@@ -298,6 +311,7 @@ export type TableName =
   | "kanban_cards"
   | "clients"
   | "projects"
+  | "client_videos"
   | "form_submissions"
   | "meeting_requests"
   | "invoices"
