@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import ProyectoLayout from "@/components/ui/ProyectoLayout";
 
 const carouselImages = Array.from(
   { length: 13 },
   (_, i) => `/proyectos/branding/Brand Guide-${i + 1}.jpg`,
 );
+
+export const metadata: Metadata = {
+  title: "OSY Excavator: caso de branding e identidad de marca",
+  description:
+    "Caso de branding para OSY Excavator: logotipo, identidad visual, estrategia de comunicación y material corporativo para una empresa de construcción.",
+  alternates: { canonical: "/trabajos/branding" },
+};
 
 export default function ProyectoBranding() {
   return (

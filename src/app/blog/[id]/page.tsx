@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import DOMPurify from "isomorphic-dompurify";
+import DOMPurify from "dompurify";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,8 +26,10 @@ export default function BlogArticle() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Sanitiza el HTML del artículo antes de inyectarlo (defensa contra XSS).
+  // DOMPurify necesita el DOM; en el servidor post aún es null y no hay nada que sanear.
   const cleanHtml = useMemo(
-    () => DOMPurify.sanitize(post?.content ?? ""),
+    () =>
+      typeof window === "undefined" ? "" : DOMPurify.sanitize(post?.content ?? ""),
     [post],
   );
 

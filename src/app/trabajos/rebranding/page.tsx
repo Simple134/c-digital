@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import ProyectoLayout from "@/components/ui/ProyectoLayout";
+
+export const metadata: Metadata = {
+  title: "Alas de Larimar: caso de rebranding de joyería",
+  description:
+    "Rebranding de Alas de Larimar, joyería de larimar y ámbar: fotografía de producto, e-commerce, embudo de venta y campaña de marketing digital.",
+  alternates: { canonical: "/trabajos/rebranding" },
+};
 
 export default function ProyectoRebranding() {
   return (

@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import ProyectoLayout from "@/components/ui/ProyectoLayout";
+
+export const metadata: Metadata = {
+  title: "Vitalia Wellness Space: caso de SEO local en La Vega",
+  description:
+    "Caso de SEO local para Vitalia Wellness Space, centro de bienestar para mujeres en La Vega: posicionamiento en Google y comunicación de su nueva marca.",
+  alternates: { canonical: "/trabajos/seo" },
+};
 
 export default function ProyectoSeo() {
   return (
