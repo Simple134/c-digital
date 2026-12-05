@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import ProyectoLayout from "@/components/ui/ProyectoLayout";
+
+export const metadata: Metadata = {
+  title: "Gestiono Marketplace: caso de diseño web y UX",
+  description:
+    "Caso de diseño web y UX: landing page de alto impacto para Gestiono Marketplace, la puerta de entrada a la digitalización para MiPymes dominicanas.",
+  alternates: { canonical: "/trabajos/web" },
+};
 
 export default function ProyectoWeb() {
   return (

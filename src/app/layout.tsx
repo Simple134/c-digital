@@ -5,9 +5,13 @@ import { PostHogProvider } from "@/components/PostHogProvider";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "Agencia de marketing digital y diseño para pymes en RD",
+  metadataBase: new URL("https://www.estudiocdigital.com"),
+  title: {
+    default: "Agencia de marketing digital y diseño para pymes en RD",
+    template: "%s | C Digital",
+  },
   description:
-    "La mejor agencia de marketing digital y diseño especializada en acompañar desde cero a pymes de Rep. Dom. a posicionar sus negocios y digitalizar sus negocios.",
+    "Agencia de marketing digital del Cibao. Diseñamos soluciones para que las pymes de República Dominicana vendan más, ahorren tiempo y digitalicen su negocio.",
 };
 
 export const viewport: Viewport = {

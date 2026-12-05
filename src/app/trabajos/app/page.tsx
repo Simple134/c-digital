@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import ProyectoLayout from "@/components/ui/ProyectoLayout";
+
+export const metadata: Metadata = {
+  title: "Brigada de Rescate: caso de desarrollo de web app",
+  description:
+    "Caso de desarrollo de web app para Brigada de Rescate: diseño de interfaz, arquitectura web e integración de sistemas para un registro ágil.",
+  alternates: { canonical: "/trabajos/app" },
+};
 
 export default function ProyectoApp() {
   return (
