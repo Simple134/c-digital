@@ -57,6 +57,21 @@ export default function RootLayout({
         <PostHogProvider>
           <EditorialShell>{children}</EditorialShell>
         </PostHogProvider>
+        <Script id="saycrm-chat" strategy="lazyOnload">{`
+          (function(d,t) {
+            var BASE_URL="https://app.saycrm.net";
+            var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+            g.src=BASE_URL+"/packs/js/sdk.js";
+            g.async = true;
+            s.parentNode.insertBefore(g,s);
+            g.onload=function(){
+              window.chatwootSDK.run({
+                websiteToken: 'e75iseLkG9dC8yZx3h8xox9Y',
+                baseUrl: BASE_URL
+              })
+            }
+          })(document,"script");
+        `}</Script>
       </body>
     </html>
   );
